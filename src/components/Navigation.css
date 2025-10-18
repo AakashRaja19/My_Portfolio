@@ -1,0 +1,131 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  background: #1A1B2F;
+  backdrop-filter: blur(10px);
+}
+
+.navbar.scrolled {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background:  #F8c662;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links.desktop {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a {
+  color: #F8c662;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  /*color: #00B4DB;*/
+  color: #D4A93D;
+  transform: translateY(-3px) scale(1.05);
+  border-bottom: 2px solid #D4A93D;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .nav-links.desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.98);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+    flex-direction: column;
+    padding: 1rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-link {
+    color: #e5e7eb;
+    text-decoration: none;
+    padding: 0.75rem 0;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-link:hover {
+    color: #3b82f6;
+  }
+
+  .mobile-nav-link:last-child {
+    border-bottom: none;
+  }
+}
